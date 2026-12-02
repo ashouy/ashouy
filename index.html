@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfólio profissional de João Paulo Santos de Farias, Desenvolvedor Full Stack.">
+  <meta name="theme-color" content="#101827">
+  <title>João Paulo Santos de Farias | Desenvolvedor Full Stack</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --surface: #111c2e;
+      --surface-2: #17243a;
+      --text: #edf3fb;
+      --muted: #a8b6ca;
+      --accent: #66e3c4;
+      --accent-2: #80aaff;
+      --line: rgba(190, 211, 238, .14);
+      --max: 1080px;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 0%, rgba(65, 118, 180, .18), transparent 35rem),
+        radial-gradient(ellipse at 0% 30%, rgba(43, 183, 151, .09), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(11, 18, 32, .82);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 750; letter-spacing: -.04em; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .nav-right { display: flex; align-items: center; gap: 22px; }
+    .nav-links { display: flex; gap: 20px; color: var(--muted); font-size: .9rem; }
+    .lang-switch {
+      display: inline-flex; gap: 3px; padding: 4px; border: 1px solid var(--line);
+      border-radius: 999px; background: var(--surface);
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      border-radius: 999px; padding: 6px 10px; font: inherit; font-size: .78rem; font-weight: 700;
+    }
+    .lang-switch button.active { color: #08151b; background: var(--accent); }
+    .hero { padding: 105px 0 82px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    h1 { max-width: 850px; margin: 15px 0 18px; font-size: clamp(2.7rem, 7vw, 5.3rem); line-height: 1.02; letter-spacing: -.065em; }
+    .hero p { max-width: 720px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.22rem); margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border-radius: 999px; padding: 11px 18px; font-weight: 750; font-size: .92rem;
+      border: 1px solid var(--line); transition: transform .2s, border-color .2s;
+    }
+    .button:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .button.primary { background: var(--accent); color: #08151b; border-color: var(--accent); }
+    .quick-facts { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 34px; color: var(--muted); font-size: .9rem; }
+    .quick-facts span::before { content: "•"; color: var(--accent); margin-right: 9px; }
+    section { padding: 54px 0; scroll-margin-top: 85px; }
+    .section-heading { margin-bottom: 26px; }
+    .section-heading .eyebrow { margin-bottom: 7px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.45rem); line-height: 1.15; letter-spacing: -.045em; margin: 0; }
+    .about-card, .job, .skill-card, .education-card {
+      background: linear-gradient(145deg, rgba(23,36,58,.92), rgba(17,28,46,.88));
+      border: 1px solid var(--line); border-radius: var(--radius);
+    }
+    .about-card { padding: clamp(22px, 4vw, 36px); }
+    .about-card p { color: var(--muted); margin: 0 0 14px; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .skill-card { padding: 21px; }
+    .skill-card h3 { margin: 0 0 12px; font-size: 1rem; }
+    .skill-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .timeline { display: grid; gap: 16px; }
+    .job { padding: clamp(21px, 4vw, 30px); }
+    .job-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; margin-bottom: 14px; }
+    .job h3 { margin: 0; font-size: 1.15rem; letter-spacing: -.02em; }
+    .company { color: var(--accent); font-weight: 700; margin-top: 3px; }
+    .date { flex: 0 0 auto; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    .job p { color: var(--muted); margin: 10px 0; }
+    .job ul { color: var(--muted); padding-left: 20px; margin: 9px 0; }
+    .job li { padding-left: 3px; margin: 6px 0; }
+    .job strong { color: var(--text); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+    .tag { border: 1px solid var(--line); color: #c4d1e3; background: rgba(8,15,27,.35); padding: 4px 10px; border-radius: 999px; font-size: .77rem; }
+    .education-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+    .education-card { padding: 23px; }
+    .education-card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .education-card p { color: var(--muted); margin: 0; }
+    .contact {
+      border: 1px solid rgba(102,227,196,.28);
+      background: linear-gradient(120deg, rgba(102,227,196,.10), rgba(128,170,255,.08));
+      border-radius: var(--radius); padding: clamp(24px, 5vw, 42px);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .contact p { color: var(--muted); margin: 8px 0 0; }
+    footer { padding: 32px 0 42px; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 45px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .hero { padding: 76px 0 58px; }
+      section { padding: 40px 0; }
+      .grid, .education-grid { grid-template-columns: 1fr; }
+      .job-top { display: block; }
+      .date { display: block; margin-top: 7px; }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#inicio">JP<span>.</span></a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navegação principal">
+          <a href="#sobre" data-pt="Sobre" data-en="About">Sobre</a>
+          <a href="#experiencia" data-pt="Experiência" data-en="Experience">Experiência</a>
+          <a href="#habilidades" data-pt="Habilidades" data-en="Skills">Habilidades</a>
+          <a href="#formacao" data-pt="Formação" data-en="Education">Formação</a>
+        </nav>
+        <div class="lang-switch" aria-label="Language selector">
+          <button type="button" class="active" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="hero" id="inicio">
+        <div class="eyebrow" data-pt="Desenvolvedor Full Stack" data-en="Full Stack Developer">Desenvolvedor Full Stack</div>
+        <h1>João Paulo<br>Santos de Farias</h1>
+        <p data-pt="Construindo soluções web e mobile para desafios reais, com experiência em petróleo, gás, energia e transformação digital." data-en="Building web and mobile solutions for real-world challenges, with experience in oil, gas, energy, and digital transformation.">Construindo soluções web e mobile para desafios reais, com experiência em petróleo, gás, energia e transformação digital.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="mailto:joaopaulokad@gmail.com" data-pt="Entre em contato ↗" data-en="Get in touch ↗">Entre em contato ↗</a>
+          <a class="button" href="https://github.com/ashouy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="button" href="https://www.linkedin.com/in/jo%C3%A3o-paulo-santos-6290b1160/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+        <div class="quick-facts">
+          <span>Natal, Brasil</span>
+          <span>joaopaulokad@gmail.com</span>
+          <span data-pt="Português e Inglês" data-en="Portuguese and English">Português e Inglês</span>
+        </div>
+      </section>
+
+      <section id="sobre">
+        <div class="section-heading">
+          <div class="eyebrow" data-pt="Perfil" data-en="Profile">Perfil</div>
+          <h2 data-pt="Sobre mim" data-en="About me">Sobre mim</h2>
+        </div>
+        <div class="about-card">
+          <div data-lang-content="pt">
+            <p>Desenvolvedor Full Stack com ampla experiência em softwares para indústria de petróleo, gás, energia e transformação digital.</p>
+            <p>Desenvolvi soluções web e mobile voltadas a operações em estações de petróleo, medição de produção, integração com a Agência Nacional do Petróleo (ANP), controle do transporte da produção e geração de relatórios.</p>
+            <p>Também trabalhei em sistemas responsáveis por calcular e emitir faturas de consumo de Gás Natural Veicular (GNV) para grandes clientes, como postos de gasolina e indústrias metalúrgicas.</p>
+            <p>Fui bolsista de desenvolvimento em projetos de parceria entre universidade e empresas privadas, criando sistemas voltados à transformação digital. Tenho experiência utilizando agentes de código, como GitHub Copilot e Claude Code, no fluxo de desenvolvimento.</p>
+          </div>
+          <div data-lang-content="en" hidden>
+            <p>Full Stack Developer with extensive experience building software for the oil, gas, and energy industries, as well as digital transformation initiatives.</p>
+            <p>I have developed web and mobile solutions for oil facility operations, production measurement, integration with Brazil's National Agency of Petroleum (ANP), production transportation tracking, and reporting.</p>
+            <p>I have also worked on systems that calculate consumption and issue Compressed Natural Gas (CNG) invoices for large customers, including gas stations and metalworking industries.</p>
+            <p>As a development scholarship holder, I contributed to university–private sector projects focused on digital transformation. I also have experience using coding agents such as GitHub Copilot and Claude Code in software development workflows.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="experiencia">
+        <div class="section-heading">
+          <div class="eyebrow" data-pt="Trajetória" data-en="Career">Trajetória</div>
+          <h2 data-pt="Experiência profissional" data-en="Professional experience">Experiência profissional</h2>
+        </div>
+        <div class="timeline">
+          <article class="job">
+            <div class="job-top">
+              <div>
+                <h3 data-pt="Desenvolvedor Full Stack · Frontend | Backend" data-en="Full Stack Developer · Frontend | Backend">Desenvolvedor Full Stack · Frontend | Backend</h3>
+                <div class="company">Global Hitss <span data-pt="· São Paulo, SP" data-en="· São Paulo, Brazil">· São Paulo, SP</span></div>
+              </div>
+              <div class="date" data-pt="Ago. 2025 – Presente" data-en="Aug 2025 – Present">Ago. 2025 – Presente</div>
+            </div>
+            <p><strong data-pt="Alocação:" data-en="Client assignment:">Alocação:</strong><a href="https://www.petrobras.com.br/" target="_blank"> Petrobras S.A.</a></p>
+            <div data-lang-content="pt">
+              <ul>
+                <li>Desenvolvi uma tela administrativa para migrar usuários, papéis e permissões para um sistema externo de controle de acesso com apenas um clique.</li>
+                <li>O processo, que levaria aproximadamente 45 horas pela interface do sistema externo, passou a levar cerca de 10 minutos, uma redução de aproximadamente 99% no tempo de execução.</li>
+              </ul>
+            </div>
+            <div data-lang-content="en" hidden>
+              <ul>
+                <li>Developed an administrative interface to migrate users, roles, and permissions to an external access-control system with a single click.</li>
+                <li>The process, which would take approximately 45 hours using the external system's interface, was reduced to around 10 minutes, approximately 99% less execution time.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">C#</span><span class="tag">.NET 8</span><span class="tag">TypeScript</span><span class="tag">Angular</span><span class="tag">AWS EC2</span><span class="tag">AWS CloudWatch</span><span class="tag">Oracle</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <div>
+                <h3 data-pt="Desenvolvedor Full Stack · Web | Backend | Mobile" data-en="Full Stack Developer · Web | Backend | Mobile">Desenvolvedor Full Stack · Web | Backend | Mobile</h3>
+                <div class="company">IDUS <span data-pt="· Natal, RN" data-en="· Natal, Brazil">· Natal, RN</span></div>
+              </div>
+              <div class="date">Abr. 2022 – Ago. 2025</div>
+            </div>
+            <p><strong data-pt="Clientes:" data-en="Client assignments:">Alocações:</strong> <a href="https://www.petroreconcavo.com.br/" target="_blank">PetroReconcavo</a>, <a href="https://www.copergas.com.br/" target="_blank">Companhia Pernambucana de Gás (Copergás)</a>.</p>
+            <div data-lang-content="pt">
+              <ul>
+                <li>Desenvolvi um MVP que foi aprovado pelo cliente.</li>
+                <li>Atuei na sustentação e evolução de um sistema público legado, incluindo funcionalidades e cenários de emissão de faturas.</li>
+              </ul>
+            </div>
+            <div data-lang-content="en" hidden>
+              <ul>
+                <li>Developed a minimum viable product (MVP) that was approved by the client.</li>
+                <li>Maintained and enhanced a legacy public-sector system, including billing workflows and invoice issuance scenarios.</li>
+              </ul>
+            </div>
+            <p><strong data-pt="Tecnologias principais:" data-en="Main technologies:">Tecnologias principais:</strong> Java, React, React Native, PostgreSQL, MongoDB, AWS EC2, AWS S3, CodePush.</p>
+            <p><strong data-pt="Stack legada:" data-en="Legacy stack:">Stack legada:</strong> Java 8, JSF, JSP, Struts, MVC, JasperReports, Apache Tomcat.</p>
+            <div class="tags">
+              <span class="tag">Java</span><span class="tag">React</span><span class="tag">React Native</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">AWS</span><span class="tag">JSF</span><span class="tag">JSP</span><span class="tag">Struts</span>
+            </div>
+          </article>
+
+          <article class="job">
+            <div class="job-top">
+              <div>
+                <h3 data-pt="Bolsista Desenvolvedor Full Stack · Frontend | Backend" data-en="Full Stack Developer Scholarship Holder · Frontend | Backend">Bolsista Desenvolvedor Full Stack · Frontend | Backend</h3>
+                <div class="company">IMD – UFRN <span data-pt="· Natal, RN" data-en="· Natal, Brazil">· Natal, RN</span></div>
+              </div>
+              <div class="date">Ago. 2021 – Abr. 2022</div>
+            </div>
+            <div data-lang-content="pt">
+              <ul>
+                <li>Desenvolvi um quadro interativo no padrão Kanban, melhorando a usabilidade de uma funcionalidade e a aprovação do software pelos usuários finais.</li>
+                <li>Participei de levantamentos de requisitos, implementação de regras de negócio e elaboração de vídeos de treinamento.</li>
+              </ul>
+            </div>
+            <div data-lang-content="en" hidden>
+              <ul>
+                <li>Developed an interactive Kanban board that improved a feature's usability and increased end-user acceptance of the software.</li>
+                <li>Contributed to requirements gathering, business-rule implementation, and the production of training videos.</li>
+              </ul>
+            </div>
+            <div class="tags">
+              <span class="tag">JavaScript</span><span class="tag">Express</span><span class="tag">MariaDB</span><span class="tag">EJS</span><span class="tag">Sequelize</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="habilidades">
+        <div class="section-heading">
+          <div class="eyebrow" data-pt="Conhecimentos" data-en="Expertise">Conhecimentos</div>
+          <h2 data-pt="Habilidades técnicas" data-en="Technical skills">Habilidades técnicas</h2>
+        </div>
+        <div class="grid">
+          <article class="skill-card">
+            <h3>Frontend</h3>
+            <p>React, React Native, Angular, JavaScript, TypeScript, HTML, CSS</p>
+          </article>
+          <article class="skill-card">
+            <h3>Backend</h3>
+            <p>Java, Spring Boot, C#, .NET, Apache Kafka, Microservices</p>
+          </article>
+          <article class="skill-card">
+            <h3 data-pt="Banco de dados" data-en="Databases">Banco de dados</h3>
+            <p>PostgreSQL, Oracle, MongoDB</p>
+          </article>
+          <article class="skill-card">
+            <h3 data-pt="Testes" data-en="Testing">Testes</h3>
+            <p>JUnit, Mockito, Jest, Playwright</p>
+          </article>
+          <article class="skill-card">
+            <h3>DevOps</h3>
+            <p>Git, Jenkins, GitHub Actions, AWS, Docker</p>
+          </article>
+          <article class="skill-card">
+            <h3>AI &amp; Developer Tools</h3>
+            <p>AI Agents, Skills, GitHub Copilot, Claude Code</p>
+          </article>
+          <article class="skill-card">
+            <h3 data-pt="Práticas e metodologias" data-en="Practices & methodologies">Práticas e metodologias</h3>
+            <p>SOLID, Clean Code, Scrum, Pair Programming, Code Review</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="formacao">
+        <div class="section-heading">
+          <div class="eyebrow" data-pt="Formação" data-en="Education">Formação</div>
+          <h2 data-pt="Educação e certificações" data-en="Education & certifications">Educação e certificações</h2>
+        </div>
+        <div class="education-grid">
+          <article class="education-card">
+            <h3 data-pt="Análise e Desenvolvimento de Sistemas" data-en="Systems Analysis and Development">Análise e Desenvolvimento de Sistemas</h3>
+            <p>Universidade Federal do Rio Grande do Norte (UFRN)<br>2018 – 2022</p>
+          </article>
+          <article class="education-card">
+            <h3 data-pt="Certificação" data-en="Certification">Certificação</h3>
+            <p><a href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=7B6649AF7F1D0DA3C25F8B69D8A6A3048EDC89EE08F02C2F762B221605D024A0">Oracle Certified Associate, Java SE 8 Programmer (1Z0-808)</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contato">
+        <div class="contact">
+          <div>
+            <div class="eyebrow" data-pt="Vamos conversar" data-en="Let's connect">Vamos conversar</div>
+            <h2 data-pt="Tem um projeto em mente?" data-en="Have a project in mind?">Tem um projeto em mente?</h2>
+            <p data-pt="Estou aberto a conversar sobre oportunidades e desafios interessantes." data-en="I'm open to discussing interesting opportunities and challenges.">Estou aberto a conversar sobre oportunidades e desafios interessantes.</p>
+          </div>
+          <a class="button primary" href="mailto:joaopaulokad@gmail.com">joaopaulokad@gmail.com ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> João Paulo Santos de Farias</span>
+    </div>
+  </footer>
+
+  <script>
+    const languageButtons = document.querySelectorAll('[data-lang]');
+    const languageContent = document.querySelectorAll('[data-lang-content]');
+    const translatable = document.querySelectorAll('[data-pt][data-en]');
+
+    function setLanguage(language) {
+      document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'en';
+      translatable.forEach(element => {
+        element.textContent = element.dataset[language];
+      });
+      languageContent.forEach(element => {
+        element.hidden = element.dataset.langContent !== language;
+      });
+      languageButtons.forEach(button => {
+        const active = button.dataset.lang === language;
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', String(active));
+      });
+      document.title = language === 'pt'
+        ? 'João Paulo Santos de Farias | Desenvolvedor Full Stack'
+        : 'João Paulo Santos de Farias | Full Stack Developer';
+    }
+
+    languageButtons.forEach(button => {
+      button.addEventListener('click', () => setLanguage(button.dataset.lang));
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
